@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllable Shift — a word game where the board rewrites itself</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header class="masthead">
+    <h1>SYLLABLE SHIFT</h1>
+    <p class="tagline">Spell a word — and the board rewrites itself.</p>
+  </header>
+
+  <!-- HOW TO PLAY -->
+  <section class="screen active" data-screen="howto" aria-label="How to play">
+    <div class="panel howto">
+      <h2>How to play</h2>
+      <p class="lede">A 4&times;4 grid of letters. Spell words of 3 or more letters
+      by picking letters that touch — including diagonally.</p>
+      <ol class="rules">
+        <li><strong>Pick letters</strong> — click or drag across touching tiles,
+          or type the letters on your keyboard.</li>
+        <li><strong>Submit</strong> — press Enter or the Submit button.
+          Longer words and rarer letters score more.</li>
+        <li><strong>The twist: letters SHIFT!</strong> Every letter you use moves
+          one step forward in the alphabet (A&rarr;B, &hellip; Z&rarr;A).
+          Each word you find rewrites the board — yesterday&rsquo;s letters
+          become tomorrow&rsquo;s words.</li>
+        <li><strong>Streaks pay</strong> — every valid word in a row without a
+          miss adds +2, +4, +6&hellip; to the next word.</li>
+        <li><strong>90 seconds.</strong> Beat the target of
+          <strong><span id="howto-target">120</span> points</strong> to win the round.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> mouse click / drag to pick tiles &middot;
+        type letters &middot; Enter to submit &middot; Backspace to drop a letter &middot;
+        Esc to clear. Sounds are tiny WebAudio blips — no audio files.</p>
+      <p class="wordlist-note">Built-in word list: <span id="word-count">…</span> common English words.</p>
+      <button id="start-round" class="big-button" type="button">▶ Start a 90-second round</button>
+    </div>
+  </section>
+
+  <!-- ROUND IN PROGRESS -->
+  <section class="screen" data-screen="play" aria-label="Round in progress">
+    <div class="hud">
+      <div class="hud-box"><span class="hud-label">Score</span><span id="score-value" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">Target</span><span id="target-value" class="hud-value">120</span></div>
+      <div class="hud-box"><span class="hud-label">Time</span><span id="time-value" class="hud-value">90s</span></div>
+      <div class="hud-box"><span class="hud-label">Streak</span><span id="streak-value" class="hud-value">—</span></div>
+    </div>
+    <div class="target-bar"><div id="target-bar-fill"></div></div>
+    <p id="target-label" class="target-label">120 points to target</p>
+
+    <div class="play-area">
+      <div class="board-wrap">
+        <div id="board" class="board" role="grid" aria-label="Letter board"></div>
+        <p id="current-word" class="current-word empty">Pick letters…</p>
+        <p id="feedback" class="feedback" data-kind="info">Spell a word of 3+ letters — then watch its letters SHIFT!</p>
+        <div class="word-actions">
+          <button id="submit-word" class="button primary" type="button" disabled>Submit word ⏎</button>
+          <button id="clear-word" class="button" type="button">Clear ⎋</button>
+        </div>
+        <p class="twist-note">✦ Twist: every letter you use shifts +1 in the alphabet (A→B … Z→A)!</p>
+      </div>
+      <aside class="side">
+        <h2>Words found <span id="words-count" class="count">0</span></h2>
+        <ul id="found-words" class="found-words"></ul>
+        <p class="hint">Tip: a used letter becomes the next letter — plan your next word from the shifted board.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- END OF ROUND -->
+  <section class="screen" data-screen="end" aria-label="End of round">
+    <div class="panel end-panel">
+      <h2>Time&rsquo;s up!</h2>
+      <p id="end-verdict" class="verdict" data-win="no">So close — one more round?</p>
+      <dl class="results">
+        <div><dt>Score</dt><dd id="end-score">0</dd></div>
+        <div><dt>Target</dt><dd id="end-target">120</dd></div>
+        <div><dt>Words found</dt><dd id="end-words">0</dd></div>
+        <div><dt>Best word</dt><dd id="end-best">—</dd></div>
+      </dl>
+      <h3>Your words</h3>
+      <ul id="end-word-list" class="end-word-list"></ul>
+      <div class="end-actions">
+        <button id="play-again" class="big-button" type="button">↻ Play again</button>
+        <button id="how-to-again" class="button" type="button">How to play</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">Syllable Shift — an original word game. No network, no downloads, just letters.</footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
